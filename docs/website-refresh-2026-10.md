@@ -159,3 +159,26 @@ After comparing the branch with the live site and the brief:
   and are not on the sheet: confirm they are current.
 - The 2026 NAMAF tariff sheet (codes 901–931; an exercise session is codes 926 + 931 = N$379.80) is not shown on the
   site, as decided. It is useful for the Phase 2 benefit tracker.
+
+## Brief additions (13 December 2026)
+The 27 November additions are written into `docs/PETROS_WEBSITE_BRIEF.md`. Sections 1–4 and the notice banner are
+built; sections 5–8 (patient login, privacy, security, practice tools) need a server and are planned, not built.
+- Fees page renamed "Fees and policies". New Pool hire card (N$ 100 per hour). "Good to know" replaced by "Our
+  policies": private patients pay in advance at the start of each month, fee unchanged for missed sessions, pro rata
+  for a part month or an early closure such as December (`#pro-rata`), 12 hours' notice to cancel (`#cancellations`),
+  no VAT; medical aid patients: we claim directly and say before the benefit runs out. Payment reference is now the
+  account number on the invoice or statement.
+- Hydrotherapy: new "Pool hire" section (`#pool-hire`) with a WhatsApp button.
+- Medical Aid: new "Medical aid questions" section (`#aid-faq`): January reset, NAMAF tariff changes, family amount and
+  own limits, shared with physio, deducted when approved, continuing on the monthly private fee.
+- New page `new-patients.html` ("Before your first visit"): three steps, the patient form, what to wear and bring,
+  arrive 10 minutes early, what happens at the first assessment. The form is a download only, because website forms
+  may not collect health information. TODO [CONFIRM]: add the PDF as `assets/docs/patient-form.pdf`; until then the
+  button asks for the form on WhatsApp. Linked from the footer, Book Now and the FAQ; added to the sitemap.
+- Notice banner: `NOTICES` in `assets/js/site.js` fills `[data-notice-slot]` on Home and Contact between the `show`
+  and `hide` dates (Namibian time). Add `?notice=preview` to the address to see it early. TODO [CONFIRM] the festive
+  closing and reopening dates.
+- FAQ answers (and their Google structured data) updated for the medication list, arriving early, the monthly private
+  fee and the payment reference.
+- Built without `npm install`: the footer sync and CSS were done by hand (one new `.plain-list` rule added to both
+  `src/site.css` and `assets/css/site.css`). Run `npm run build` and `node tools/check.js` once before going live.

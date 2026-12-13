@@ -475,3 +475,8 @@
   /* Very narrow phones: the copy button shows only its icon */
   @media (max-width: 379px) { .contact-copy [data-copy-label] { @apply sr-only; } .contact-tile { @apply gap-2 p-3.5; } }
 }
+
+/* Brief additions (13 Dec 2026): simple bulleted list inside FAQ answers */
+@layer components {
+  .plain-list { list-style: disc; padding-left: 1.25rem; }
+}

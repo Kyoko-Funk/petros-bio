@@ -302,6 +302,38 @@
       if (match) reasonSelect.value = match.value;
     }
 
+    // Practice notices (festive closure, pro rata months, other news). Edit them HERE only.
+    // A notice shows on every page with a [data-notice-slot] (home and Contact) from its "show" date
+    // up to and including its "hide" date, in Namibian time. Dates are YYYY-MM-DD; leave them empty to switch it off.
+    // Add ?notice=preview to a page address to see the notices whatever the date.
+    var NOTICES = [
+      // TODO [CONFIRM]: the festive closing and reopening dates (each year), and whether December is charged pro rata.
+      { show: '', hide: '', title: 'Festive season closure', text: 'The practice closes on [closing date] and reopens on [reopening date]. Monthly fees for December are charged pro rata.' }
+    ];
+    var noticeSlots = document.querySelectorAll('[data-notice-slot]');
+    if (noticeSlots.length) {
+      var today;
+      try { today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Windhoek' }); } catch (e) { today = new Date().toISOString().slice(0, 10); }
+      var preview = /[?&]notice=preview\b/.test(window.location.search);
+      var live = NOTICES.filter(function (n) {
+        return preview || (n.show && n.hide && today >= n.show && today <= n.hide);
+      });
+      if (live.length) {
+        noticeSlots.forEach(function (slot) {
+          live.forEach(function (n) {
+            var box = document.createElement('div');
+            box.className = 'notice-box glass-light flex items-center gap-4 rounded-[2rem] p-6';
+            box.setAttribute('role', 'note');
+            box.innerHTML = '<div class="icon-tile mb-0 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4" /><path d="M3 10h18" /><path d="M8 2v4" /><path d="M17 14h-6" /><path d="M13 18H7" /><path d="M7 14h.01" /><path d="M17 18h.01" /></svg></div><p class="text-gray-700"><strong class="text-petros-slate"></strong> <span></span></p>';
+            box.querySelector('strong').textContent = n.title + '.';
+            box.querySelector('span').textContent = n.text;
+            slot.appendChild(box);
+          });
+          slot.hidden = false;
+        });
+      }
+    }
+
     // Booking date: no past dates, no weekends
     document.querySelectorAll('input[type="date"][data-weekdays]').forEach(function (input) {
       var d = new Date();
