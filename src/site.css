@@ -48,7 +48,7 @@
 
   /* Page hero: photo + overlay + glass block, shared by every page */
   .hero { @apply relative isolate flex min-h-[70vh] items-center overflow-hidden bg-petros-deep pb-20 pt-36 md:min-h-[78vh] md:pt-40; }
-  .hero-sm { @apply min-h-[52vh] md:min-h-[56vh]; }
+  .hero-sm { @apply min-h-[52vh] md:min-h-[600px]; }
   .hero-media { @apply absolute inset-0 -z-10; }
   .hero-media img { @apply h-full w-full object-cover; }
   .hero-media::after { content: ''; @apply absolute inset-0; background: linear-gradient(180deg, rgba(42,50,61,.55) 0%, rgba(42,50,61,.42) 55%, rgba(42,50,61,.72) 100%); }
