@@ -62,7 +62,7 @@
   .site-header { @apply fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-5; }
   .nav-shell { @apply mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-all duration-300 md:px-6; background: rgba(42,50,61,.42); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.12); }
   .is-scrolled .nav-shell { background: rgba(42,50,61,.92); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-  .nav-link { @apply relative rounded-lg px-1 py-2 text-[0.82rem] font-medium tracking-wide text-white/85 transition-colors hover:text-white; }
+  .nav-link { @apply relative whitespace-nowrap rounded-lg px-1 py-2 text-[0.82rem] font-medium tracking-wide text-white/85 transition-colors hover:text-white; }
   .nav-link[aria-current='page'] { @apply text-petros-mist; }
   .nav-link[aria-current='page']::after { content: ''; @apply absolute inset-x-1 -bottom-0.5 h-px bg-petros-mist; }
   .mobile-panel { @apply fixed inset-0 z-40 flex flex-col overflow-y-auto bg-petros-night/95 px-6 pb-10 pt-28 backdrop-blur-xl transition duration-300; }
