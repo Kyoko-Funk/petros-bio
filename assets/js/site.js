@@ -307,8 +307,8 @@
     // up to and including its "hide" date, in Namibian time. Dates are YYYY-MM-DD; leave them empty to switch it off.
     // Add ?notice=preview to a page address to see the notices whatever the date.
     var NOTICES = [
-      // TODO [CONFIRM]: the festive closing and reopening dates (each year), and whether December is charged pro rata.
-      { show: '', hide: '', title: 'Festive season closure', text: 'The practice closes on [closing date] and reopens on [reopening date]. Monthly fees for December are charged pro rata.' }
+      // 2026 dates from the practice's billing guide (Dec 2026). Update each year.
+      { show: '2026-12-01', hide: '2027-01-03', title: 'Festive season closure', text: 'The practice closes on Friday 18 December at 12:00 and reopens on Monday 4 January 2027 at 06:30. Monthly fees for December are charged pro rata.' }
     ];
     var noticeSlots = document.querySelectorAll('[data-notice-slot]');
     if (noticeSlots.length) {

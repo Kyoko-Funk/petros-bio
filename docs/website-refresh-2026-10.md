@@ -173,11 +173,12 @@ built; sections 5–8 (patient login, privacy, security, practice tools) need a 
   own limits, shared with physio, deducted when approved, continuing on the monthly private fee.
 - New page `new-patients.html` ("Before your first visit"): three steps, the patient form, what to wear and bring,
   arrive 10 minutes early, what happens at the first assessment. The form is a download only, because website forms
-  may not collect health information. TODO [CONFIRM]: add the PDF as `assets/docs/patient-form.pdf`; until then the
-  button asks for the form on WhatsApp. Linked from the footer, Book Now and the FAQ; added to the sitemap.
+  may not collect health information. The fillable 3-page PDF (details, agreement, first-visit page) is at
+  `assets/forms/patient-form.pdf` (not `assets/docs/`, because web.config hides any `docs` path segment); a smaller
+  link still asks for the form on WhatsApp. Linked from the footer, Book Now and the FAQ; added to the sitemap.
 - Notice banner: `NOTICES` in `assets/js/site.js` fills `[data-notice-slot]` on Home and Contact between the `show`
-  and `hide` dates (Namibian time). Add `?notice=preview` to the address to see it early. TODO [CONFIRM] the festive
-  closing and reopening dates.
+  and `hide` dates (Namibian time). Add `?notice=preview` to the address to see it early. 2026 dates set: closes
+  Fri 18 Dec at 12:00, reopens Mon 4 Jan 2027 at 06:30 (shows 1 Dec to 3 Jan); update each year.
 - FAQ answers (and their Google structured data) updated for the medication list, arriving early, the monthly private
   fee and the payment reference.
 - Built without `npm install`: the footer sync and CSS were done by hand (one new `.plain-list` rule added to both
