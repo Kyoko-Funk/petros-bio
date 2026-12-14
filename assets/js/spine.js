@@ -189,9 +189,10 @@ class SpineModel {
         });
         // Invisible hit areas: the raycaster still finds them, the renderer skips them
         this.hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
-        this.highlightColor = new THREE.Color(0x708238);    // brand olive green
-        this.highlightGlow = new THREE.Color(0x3E4A1C);     // soft green glow, so the colour still reads in shadow
-        this.dimColor = new THREE.Color(0x4A4842);
+        // Hex codes are sRGB, but the renderer works in linear light: convert, or the green washes out to pale lime
+        this.highlightColor = new THREE.Color(0x708238).convertSRGBToLinear();   // brand olive green
+        this.highlightGlow = new THREE.Color(0x2E3812).convertSRGBToLinear();    // soft green glow, so the colour still reads in shadow
+        this.dimColor = new THREE.Color(0x3A3936).convertSRGBToLinear();
         this.glow = {};
         this.dim = 0;
         Object.keys(this.regions).forEach((k) => { this.glow[k] = 0; });
@@ -622,7 +623,7 @@ class SpineModel {
         Object.keys(this.mats).forEach((k) => {
             this.glow[k] += ((k === active ? 1 : 0) - this.glow[k]) * ease;
             const g = this.glow[k];
-            const d = this.dim * (1 - g) * 0.72;
+            const d = this.dim * (1 - g) * 0.8;
             const set = this.mats[k];
             [set.bone, set.detail, set.disc].forEach((mat, i) => {
                 mat.color.copy(mat.userData.base);
