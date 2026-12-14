@@ -111,10 +111,17 @@
                         <p class="mt-5 text-lg text-white/80">Understanding how the spine and joints work together helps us find the underlying cause, not just the symptoms.</p>
                     </div>
 
-                    <div class="spine-panel mt-8" data-spine-panel aria-live="polite">
+                    <div class="spine-regions mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Spine regions">
+                        <button type="button" data-spine-region="cervical" aria-pressed="false"><span class="block">Neck</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">C1–C7</span></button>
+                        <button type="button" data-spine-region="thoracic" aria-pressed="false"><span class="block">Upper back</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">T1–T12</span></button>
+                        <button type="button" data-spine-region="lumbar" aria-pressed="false"><span class="block">Lower back</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">L1–L5</span></button>
+                        <button type="button" data-spine-region="sacral" aria-pressed="false"><span class="block">Sacrum</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">S1–S5</span></button>
+                    </div>
+
+                    <div class="spine-panel mt-4" data-spine-panel aria-live="polite">
                         <div data-panel-intro>
                             <p class="font-serif text-2xl text-white">Explore each region</p>
-                            <p class="mt-2 text-white/75">Choose a region below, or touch the spine itself, to see what it does and which problems often start there.</p>
+                            <p class="mt-2 text-white/75">Choose a region above, or touch the spine itself, to see what it does and which problems often start there.</p>
                         </div>
                         <div data-panel-detail hidden>
                             <p class="font-condensed text-sm font-semibold uppercase tracking-[0.16em] text-petros-mist" data-panel-count></p>
@@ -130,13 +137,6 @@
                                 <a href="/services.html#pain-injury" class="mt-3 inline-flex items-center gap-1.5 font-semibold text-white underline-offset-4 hover:underline">See our services <svg data-icon="arrow-right" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="spine-regions mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Spine regions">
-                        <button type="button" data-spine-region="cervical" aria-pressed="false"><span class="block">Neck</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">C1–C7</span></button>
-                        <button type="button" data-spine-region="thoracic" aria-pressed="false"><span class="block">Upper back</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">T1–T12</span></button>
-                        <button type="button" data-spine-region="lumbar" aria-pressed="false"><span class="block">Lower back</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">L1–L5</span></button>
-                        <button type="button" data-spine-region="sacral" aria-pressed="false"><span class="block">Sacrum</span><span class="block text-[0.7rem] font-normal tracking-wider opacity-70">S1–S5</span></button>
                     </div>
                 </div>
 

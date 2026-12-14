@@ -52,7 +52,13 @@
   .hero-media { @apply absolute inset-0 -z-10; }
   .hero-media img { @apply h-full w-full object-cover; }
   .hero-media::after { content: ''; @apply absolute inset-0; background: linear-gradient(180deg, rgba(42,50,61,.55) 0%, rgba(42,50,61,.42) 55%, rgba(42,50,61,.72) 100%); }
-  .hero-fade { @apply pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-10 bg-gradient-to-b from-transparent to-petros-cream/80; }
+  /* Book Now: the photo stays clear, with a soft dark glow only behind the heading */
+  .hero-photo .hero-media { z-index: -10; }
+  .hero-photo .hero-media img { opacity: 1; }
+  .hero-photo .hero-media::after { background: radial-gradient(ellipse 60% 55% at 50% 55%, rgba(42,50,61,.62) 0%, rgba(42,50,61,.38) 55%, rgba(42,50,61,0) 100%), linear-gradient(180deg, rgba(42,50,61,.35) 0%, rgba(42,50,61,0) 30%); }
+  .hero-photo .h-hero, .hero-photo .hero-sub, .hero-photo .eyebrow-light { text-shadow: 0 2px 18px rgba(20,24,30,.45); }
+  /* The old fade into the page left a muddy grey band; the photo now ends on a clean edge */
+  .hero-fade { display: none; }
   .glass { background: rgba(255,255,255,.10); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
   .h-hero { @apply text-[2.7rem] leading-[1.08] text-white sm:text-6xl md:text-[5rem]; }
   .h-hero em { @apply text-petros-mist; }
@@ -300,6 +306,8 @@
   .spine-stage-lux::after { content: ''; position: absolute; left: 50%; bottom: 3%; width: 46%; height: 26px; transform: translateX(-50%);
     background: radial-gradient(ellipse, rgba(0, 0, 0, .45), transparent 70%); pointer-events: none; }
   .spine-stage-lux #spine-model { @apply h-[440px] md:h-[620px]; }
+  /* Soft top and bottom edges, so nothing can ever end on a hard line */
+  .spine-stage-lux #spine-model canvas { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 97%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
   .spine-panel { @apply min-h-[230px] rounded-[1.75rem] p-6 md:p-7;
     background: rgba(255, 255, 255, .07); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .14); }
   .spine-panel [data-panel-detail]:not([hidden]) { animation: panel-in .45s ease both; }

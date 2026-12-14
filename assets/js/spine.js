@@ -126,13 +126,8 @@ class SpineModel {
         }).observe(this.container);
     }
 
-    // "Drag to rotate" shows once, then fades after the first interaction
-    dismissHint() {
-        if (this.hint && !this.hint.classList.contains('is-hidden')) {
-            this.hint.classList.add('is-hidden');
-            try { sessionStorage.setItem('petros-spine-hint', '1'); } catch (e) { }
-        }
-    }
+    // The "Drag to rotate" label stays on screen, so it is always clear how to use the model
+    dismissHint() { }
 
     setupScene() {
         this.scene = new THREE.Scene();
@@ -194,9 +189,9 @@ class SpineModel {
         });
         // Invisible hit areas: the raycaster still finds them, the renderer skips them
         this.hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
-        this.highlightColor = new THREE.Color(0xE4ECC4);    // light brand mist
-        this.highlightGlow = new THREE.Color(0x8FA35A);     // olive glow
-        this.dimColor = new THREE.Color(0x5E5A52);
+        this.highlightColor = new THREE.Color(0x708238);    // brand olive green
+        this.highlightGlow = new THREE.Color(0x3E4A1C);     // soft green glow, so the colour still reads in shadow
+        this.dimColor = new THREE.Color(0x4A4842);
         this.glow = {};
         this.dim = 0;
         Object.keys(this.regions).forEach((k) => { this.glow[k] = 0; });
@@ -255,39 +250,30 @@ class SpineModel {
         g.add(arch);
         const archBack = archZ - archR * 0.75;
 
-        // Facet joints: small knobs above and below where the arch meets the pedicles
-        const facet = new THREE.SphereGeometry(0.1 * r, 10, 8);
-        [-1, 1].forEach((s) => [1, -1].forEach((u) => {
-            const f = new THREE.Mesh(facet, m.detail);
-            f.position.set(s * archR * 0.95, u * (h / 2 - 0.02 * r), archZ - 0.05 * r);
-            f.scale.set(1, 0.8, 1.2);
-            g.add(f);
-        }));
-
         // Spinous process (the bump you feel down your back) and transverse processes (side wings)
         let spinLen, spinAngle, spinFlat, transLen, transBack, transUp;
-        if (kind === 'cervical') { spinLen = 0.95 * r; spinAngle = 0.35; spinFlat = 1; transLen = 0.75 * r; transBack = 0.15; transUp = 0; }
-        else if (kind === 'thoracic') { spinLen = 1.55 * r; spinAngle = spinTilt == null ? 0.72 : spinTilt; spinFlat = 1; transLen = 1.0 * r; transBack = 0.6; transUp = 0.12; }
-        else { spinLen = 1.15 * r; spinAngle = 0.12; spinFlat = 0.55; transLen = 1.25 * r; transBack = 0.25; transUp = 0; }
+        // Kept short and sturdy, and rooted inside the arch, so they read as part of the bone from every angle
+        if (kind === 'cervical') { spinLen = 0.6 * r; spinAngle = 0.3; spinFlat = 1; transLen = 0.55 * r; transBack = 0.15; transUp = 0; }
+        else if (kind === 'thoracic') { spinLen = 0.95 * r; spinAngle = (spinTilt == null ? 0.6 : spinTilt) * 0.8; spinFlat = 0.8; transLen = 0.7 * r; transBack = 0.55; transUp = 0.08; }
+        else { spinLen = 0.7 * r; spinAngle = 0.12; spinFlat = 0.55; transLen = 0.75 * r; transBack = 0.25; transUp = 0; }
 
-        const spin = this.rod(0.13 * r, 0.06 * r, spinLen, V(0, 0, archBack + 0.06 * r), V(0, -Math.sin(spinAngle), -Math.cos(spinAngle)), m.detail, 8);
+        const spinRoot = archBack + 0.14 * r;   // starts inside the arch, so there is no gap
+        const spin = this.rod(0.2 * r, 0.13 * r, spinLen + 0.14 * r, V(0, 0, spinRoot), V(0, -Math.sin(spinAngle), -Math.cos(spinAngle)), m.detail, 10);
         spin.scale.x = spinFlat;
-        if (kind === 'lumbar') spin.scale.z = 1.45;   // lumbar processes are broad and hatchet-shaped
+        if (kind === 'lumbar') spin.scale.z = 1.2;    // lumbar processes are broad and hatchet-shaped
         g.add(spin);
-        if (kind === 'cervical') {
-            // Neck vertebrae have a split (bifid) tip
-            const tipBase = V(0, -Math.sin(spinAngle) * spinLen, archBack - Math.cos(spinAngle) * spinLen);
-            [-1, 1].forEach((s) => {
-                const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07 * r, 8, 6), m.detail);
-                tip.position.set(s * 0.06 * r, tipBase.y, tipBase.z);
-                g.add(tip);
-            });
-        }
+        // A rounded end instead of a needle point
+        const tipDir = V(0, -Math.sin(spinAngle), -Math.cos(spinAngle));
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.13 * r, 10, 8), m.detail);
+        tip.position.copy(V(0, 0, spinRoot).add(tipDir.clone().multiplyScalar(spinLen + 0.14 * r)));
+        tip.scale.x = spinFlat;
+        g.add(tip);
         [-1, 1].forEach((s) => {
             const dir = V(s * Math.cos(transBack), transUp, -Math.sin(transBack));
-            g.add(this.rod(0.11 * r, 0.07 * r, transLen, V(s * archR * 0.9, 0, archZ - 0.02 * r), dir, m.bone, 8));
-            const end = new THREE.Mesh(new THREE.SphereGeometry(0.075 * r, 8, 6), m.detail);
-            end.position.set(s * archR * 0.9, 0, archZ - 0.02 * r).add(dir.clone().normalize().multiplyScalar(transLen));
+            const root = V(s * archR * 0.8, 0, archZ - 0.02 * r);
+            g.add(this.rod(0.15 * r, 0.11 * r, transLen, root, dir, m.bone, 10));
+            const end = new THREE.Mesh(new THREE.SphereGeometry(0.11 * r, 10, 8), m.bone);
+            end.position.copy(root).add(dir.clone().normalize().multiplyScalar(transLen));
             g.add(end);
         });
 
@@ -496,17 +482,9 @@ class SpineModel {
     }
 
     fitCamera(snap = false) {
-        const key = this.selectedRegion;
-        let target;
-        if (key) {
-            const rb = this.regionBounds[key];
-            // A short region (the neck) gets some room around it, so it isn't blown up too far
-            const minHalf = (this.bounds.yMax - this.bounds.yMin) * 0.13;
-            const half = Math.max((rb.yMax - rb.yMin) / 2, minHalf);
-            target = this.framing({ yMin: rb.yMid - half, yMax: rb.yMid + half, yMid: rb.yMid, reach: Math.max(rb.reach, 0.9) }, 1.1);
-        } else {
-            target = this.framing(this.bounds, 1.02);
-        }
+        // The whole spine always stays in frame; a chosen region is shown by its colour, not by zooming in,
+        // so nothing is ever cut off at the edge of the canvas
+        const target = this.framing(this.bounds, 1.04);
         this.camTarget = target;
         if (snap || !this.camReady || this.reducedMotion) {
             this.cam = { y: target.y, z: target.z };
@@ -644,14 +622,14 @@ class SpineModel {
         Object.keys(this.mats).forEach((k) => {
             this.glow[k] += ((k === active ? 1 : 0) - this.glow[k]) * ease;
             const g = this.glow[k];
-            const d = this.dim * (1 - g) * 0.6;
+            const d = this.dim * (1 - g) * 0.72;
             const set = this.mats[k];
             [set.bone, set.detail, set.disc].forEach((mat, i) => {
                 mat.color.copy(mat.userData.base);
                 if (d > 0.001) mat.color.lerp(this.dimColor, d);
-                if (g > 0.001) mat.color.lerp(this.highlightColor, g * (i === 2 ? 0.45 : 0.85));
+                if (g > 0.001) mat.color.lerp(this.highlightColor, g * (i === 2 ? 0.6 : 1));
                 mat.emissive.copy(mat.userData.baseEmissive).lerp(this.highlightGlow, g);
-                mat.emissiveIntensity = mat.userData.baseEmissiveIntensity * (1 - g) + g * 0.38;
+                mat.emissiveIntensity = mat.userData.baseEmissiveIntensity * (1 - g) + g * 0.45;
             });
         });
     }
@@ -739,7 +717,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const spineContainer = document.getElementById('spine-model');
     if (!spineContainer) return;
     const hint = document.querySelector('[data-spine-hint]');
-    try { if (hint && sessionStorage.getItem('petros-spine-hint')) hint.classList.add('is-hidden'); } catch (e) { }
     window.spineModel = new SpineModel('spine-model');
     const buttons = document.querySelectorAll('[data-spine-region]');
     buttons.forEach((btn) => btn.addEventListener('click', () => {
