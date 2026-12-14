@@ -25,6 +25,10 @@ class SpineModel {
         this.autoRotate = true;
         this.targetRotation = { x: 0, y: 0 };
         this.currentRotation = { x: 0, y: 0 };
+        this.lastFrame = 0;          // time of the last drawn frame (for frame-rate independent motion)
+        this.hoverPending = false;   // hover check runs once per frame, not on every mouse move
+        this.touchAxis = null;       // 'x' rotates, 'y' leaves the page to scroll
+        this.resumeTimer = null;
         
         // Hover state
         this.hoveredRegion = null;
@@ -135,7 +139,7 @@ class SpineModel {
             powerPreference: 'high-performance'
         });
         this.renderer.setSize(this.width, this.height);
-        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
         this.renderer.setClearColor(0x000000, 0);
         this.renderer.domElement.setAttribute('aria-hidden', 'true');
         this.renderer.outputEncoding = THREE.sRGBEncoding;
@@ -721,7 +725,7 @@ class SpineModel {
     
     onPointerMove(e) {
         this.updateMouse(e);
-        this.checkHover();
+        this.hoverPending = true;
         
         if (!this.isDragging) return;
         
@@ -740,7 +744,9 @@ class SpineModel {
         this.isDragging = false;
         this.renderer.domElement.style.cursor = 'grab';
         
-        setTimeout(() => {
+        this.touchAxis = null;
+        clearTimeout(this.resumeTimer);
+        this.resumeTimer = setTimeout(() => {
             if (!this.isDragging && !this.reducedMotion) this.autoRotate = true;
         }, 3000);
     }
@@ -751,6 +757,7 @@ class SpineModel {
             this.isDragging = true;
             this.dragDistance = 0;
             this.autoRotate = false;
+            this.touchAxis = null;
             this.previousMousePosition = { 
                 x: e.touches[0].clientX, 
                 y: e.touches[0].clientY 
@@ -765,10 +772,11 @@ class SpineModel {
         const deltaX = touch.clientX - this.previousMousePosition.x;
         const deltaY = touch.clientY - this.previousMousePosition.y;
         this.dragDistance += Math.abs(deltaX) + Math.abs(deltaY);
-        
-        this.targetRotation.y += deltaX * 0.008;
-        this.targetRotation.x += deltaY * 0.004;
-        this.targetRotation.x = Math.max(-0.6, Math.min(0.6, this.targetRotation.x));
+
+        // Decide once per swipe: sideways turns the spine, up/down scrolls the page.
+        // Doing both at once is what made the model jump while scrolling on phones.
+        if (!this.touchAxis && this.dragDistance > 6) this.touchAxis = Math.abs(deltaX) >= Math.abs(deltaY) ? 'x' : 'y';
+        if (this.touchAxis === 'x') this.targetRotation.y += deltaX * 0.008;
         
         this.previousMousePosition = { x: touch.clientX, y: touch.clientY };
     }
@@ -916,20 +924,28 @@ class SpineModel {
         this.container.dispatchEvent(new CustomEvent('spineRegionChange', { detail: { key: this.selectedRegion } }));
     }
     
-    animate() {
-        requestAnimationFrame(() => this.animate());
-        if (!this.isVisible) return;
+    animate(now) {
+        requestAnimationFrame((t) => this.animate(t));
+        now = now || performance.now();
+        if (!this.isVisible) { this.lastFrame = 0; return; }
+
+        // Same speed on 60 Hz and 120 Hz screens, and no lurch after a slow frame
+        const dt = this.lastFrame ? Math.min((now - this.lastFrame) / 16.667, 3) : 1;
+        this.lastFrame = now;
+
+        if (this.hoverPending) { this.hoverPending = false; this.checkHover(); }
 
         if (this.autoRotate && !this.reducedMotion) {
-            this.targetRotation.y += 0.002;
+            this.targetRotation.y += 0.002 * dt;
         }
         
-        this.currentRotation.x += (this.targetRotation.x - this.currentRotation.x) * 0.06;
-        this.currentRotation.y += (this.targetRotation.y - this.currentRotation.y) * 0.06;
+        const ease = 1 - Math.pow(1 - 0.06, dt);
+        this.currentRotation.x += (this.targetRotation.x - this.currentRotation.x) * ease;
+        this.currentRotation.y += (this.targetRotation.y - this.currentRotation.y) * ease;
         
         this.spineGroup.rotation.x = 0.15 + this.currentRotation.x;
         this.spineGroup.rotation.y = this.currentRotation.y;
-        if (!this.reducedMotion) this.spineGroup.position.y = Math.sin(performance.now() / 1600) * 0.12;
+        if (!this.reducedMotion) this.spineGroup.position.y = Math.sin(now / 1600) * 0.12;
         this.updateGlow();
 
         this.renderer.render(this.scene, this.camera);
@@ -937,8 +953,10 @@ class SpineModel {
     
     setupResize() {
         const resizeObserver = new ResizeObserver(() => {
-            this.width = this.container.offsetWidth;
-            this.height = this.container.offsetHeight;
+            const w = this.container.offsetWidth, h = this.container.offsetHeight;
+            if (!w || !h || (w === this.width && h === this.height)) return;
+            this.width = w;
+            this.height = h;
             
             this.camera.aspect = this.width / this.height;
             this.camera.updateProjectionMatrix();
