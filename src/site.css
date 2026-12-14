@@ -52,7 +52,7 @@
   .hero-media { @apply absolute inset-0 -z-10; }
   .hero-media img { @apply h-full w-full object-cover; }
   .hero-media::after { content: ''; @apply absolute inset-0; background: linear-gradient(180deg, rgba(42,50,61,.55) 0%, rgba(42,50,61,.42) 55%, rgba(42,50,61,.72) 100%); }
-  .hero-fade { @apply pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-24 bg-gradient-to-b from-transparent to-petros-cream; }
+  .hero-fade { @apply pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-10 bg-gradient-to-b from-transparent to-petros-cream/80; }
   .glass { background: rgba(255,255,255,.10); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
   .h-hero { @apply text-[2.7rem] leading-[1.08] text-white sm:text-6xl md:text-[5rem]; }
   .h-hero em { @apply text-petros-mist; }
@@ -60,8 +60,9 @@
 
   /* Navigation */
   .site-header { @apply fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-5; }
-  .nav-shell { @apply mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-all duration-300 md:px-6; background: rgba(42,50,61,.42); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.12); }
-  .is-scrolled .nav-shell { background: rgba(42,50,61,.92); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  /* One look on every section: the same dark frosted bar over photos and light sections alike */
+  .nav-shell { @apply mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-3 md:px-6; transition: padding .3s ease, box-shadow .3s ease, background-color .3s ease; background: rgba(42,50,61,.58); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.12); }
+  .is-scrolled .nav-shell { @apply py-2; background: rgba(42,50,61,.66); box-shadow: 0 10px 30px rgba(0,0,0,.16); }
   .nav-link { @apply relative whitespace-nowrap rounded-lg px-1 py-2 text-[0.82rem] font-medium tracking-wide text-white/85 transition-colors hover:text-white; }
   .nav-link[aria-current='page'] { @apply text-petros-mist; }
   .nav-link[aria-current='page']::after { content: ''; @apply absolute inset-x-1 -bottom-0.5 h-px bg-petros-mist; }
@@ -258,11 +259,12 @@
 
 /* ---------- Home polish ---------- */
 @layer components {
-  /* Cookie choice: slim bar along the bottom on phones, small card on larger screens */
-  .cookie-bar { @apply fixed inset-x-0 bottom-0 z-50 flex flex-col gap-3 border-t border-black/5 bg-white/95 px-4 py-3 text-sm text-petros-slate shadow-lift backdrop-blur
-    sm:flex-row sm:items-center sm:justify-between md:inset-x-auto md:bottom-6 md:left-6 md:max-w-md md:flex-col md:items-stretch md:rounded-2xl md:border md:p-5; }
-  .cookie-actions { @apply flex shrink-0 gap-3; }
-  .cookie-actions .btn { @apply flex-1 sm:flex-none; }
+  /* Cookie choice: a slim bar in the bottom-left corner, so it doesn't cover the page */
+  .cookie-bar { @apply fixed bottom-3 left-3 right-3 z-50 flex items-center gap-3 rounded-xl border border-black/5 bg-white/95 px-3 py-2 text-xs leading-snug text-petros-slate shadow-lift backdrop-blur
+    sm:right-auto sm:max-w-[30rem] md:bottom-5 md:left-5; }
+  .cookie-bar p { @apply min-w-0 flex-1; }
+  .cookie-actions { @apply flex shrink-0 gap-2; }
+  .cookie-actions button { @apply !min-h-[40px] !px-3 !py-1.5 text-xs; }
   .wa-float { bottom: calc(var(--cookie-h, 0px) + 1.25rem); }
   .call-float { bottom: calc(var(--cookie-h, 0px) + 5.25rem); }
   @media (min-width: 768px) { .wa-float { bottom: 1.75rem; } }
@@ -479,4 +481,15 @@
 /* Brief additions (13 Dec 2026): simple bulleted list inside FAQ answers */
 @layer components {
   .plain-list { list-style: disc; padding-left: 1.25rem; }
+}
+
+/* ---------- Pre-launch polish (Dec 2026) ---------- */
+@layer components {
+  /* The three step cards on the Method page: same shape and the same soft, warm colour treatment */
+  .step-photo { @apply aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105; filter: saturate(.82) sepia(.08) contrast(.97) brightness(1.02); }
+}
+@media print {
+  .nav-shell, .cookie-bar, .wa-float, .call-float { display: none !important; }
+  .pdf-link { background: none !important; color: #000 !important; border: 1px solid #000 !important; box-shadow: none !important; }
+  .pdf-link::after { content: " – petrosbiokinetics.com/assets/forms/patient-form.pdf"; font-weight: 400; }
 }

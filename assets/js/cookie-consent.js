@@ -33,10 +33,10 @@
     el.setAttribute('aria-label', 'Cookie choice');
     el.className = 'cookie-bar';
     el.innerHTML =
-      '<p>We use analytics cookies to see how people use this website, only if you accept. ' +
+      '<p>We use analytics cookies only if you accept. ' +
       '<a class="text-petros-navy underline" href="/privacy-policy.html">Privacy Policy</a></p>' +
-      '<div class="cookie-actions"><button type="button" class="btn-primary min-h-[44px] px-5" data-c="accepted">Accept</button>' +
-      '<button type="button" class="btn-outline min-h-[44px] px-5" data-c="declined">Decline</button></div>';
+      '<div class="cookie-actions"><button type="button" class="btn-primary" data-c="accepted">Accept</button>' +
+      '<button type="button" class="btn-outline" data-c="declined">Decline</button></div>';
     el.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-c]');
       if (!b) return;
@@ -50,7 +50,7 @@
     var fit = function () {
       if (!document.body.contains(el)) return;
       var phone = window.innerWidth < 768;
-      document.documentElement.style.setProperty('--cookie-h', phone ? el.offsetHeight + 'px' : '0px');
+      document.documentElement.style.setProperty('--cookie-h', phone ? (el.offsetHeight + 12) + 'px' : '0px');
     };
     fit();
     window.addEventListener('resize', fit, { passive: true });
