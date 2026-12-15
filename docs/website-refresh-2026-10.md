@@ -183,3 +183,28 @@ built; sections 5–8 (patient login, privacy, security, practice tools) need a 
   fee and the payment reference.
 - Built without `npm install`: the footer sync and CSS were done by hand (one new `.plain-list` rule added to both
   `src/site.css` and `assets/css/site.css`). Run `npm run build` and `node tools/check.js` once before going live.
+
+## Next round: headers, photos and colours (planned 15 December 2026, not started)
+
+Decisions so far, before showing JP:
+- **Inner page headers:** remove the AI-generated rehab image (Book Now) and the practice photos used as headers
+  (Contact: front yard, About: reception, Before your first visit: entrance). Practice photos move into the page body
+  or the About gallery, shown clearly with no dark overlay.
+- **Keep and build on:** the home page moving graphic and the Hydrotherapy water drop. Stock photos can stay in
+  headers if they get the same kind of living treatment (soft gradient flowing from the header into the text, gentle
+  movement), not a flat darkened photo. Option to compare: gradient only, or gradient with a small framed photo beside
+  the title. Make a sample of one page in both styles.
+- **Photo editing:** the practice edits all photos in Photoshop with our guidance (one consistent look: slightly
+  warmer, softer light, straightened lines, same crop ratios), then sends them as files.
+  - JP portrait (red shirt, at his desk): for "Meet Jean-Pierre" on Home and About. **Blur the framed certificates on
+    the wall first** (the degree certificate shows his passport number).
+  - Gym (wall bars, benches, wide angle): Method step 3, Home "How it works", About gallery.
+  - Still to send as files: consultation room, rehab room with balls, other gym views.
+- **Cloudinary:** move every image into the site (`assets/img`, WebP in three sizes, photo data removed) so Cloudinary
+  is no longer needed. 11 images left there: 4 practice images (one AI-generated) and 7 Pexels photos.
+- **About:** the two birds stay. They're mossies (Cape sparrows), which the practice is linked to. Add a short line in
+  JP's own words about why he chose the name.
+- **Colours:** JP finds the site too dark and says it looks faded and blends in, even though it uses his brand colours.
+  Review brightness and contrast (lighter backgrounds, crisper blue, more contrast on text and buttons) after his
+  feedback.
+- **Next step:** the practice shows JP the Cloudflare preview and collects his notes; then this round starts.
