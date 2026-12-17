@@ -1,0 +1,503 @@
+/* Source stylesheet. Edit this file, then run `npm run build:css` to regenerate assets/css/site.css. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 106.25%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (min-width: 768px) { html { font-size: 112.5%; } }
+  body { @apply bg-petros-cream text-petros-slate font-sans antialiased leading-relaxed; overflow-x: hidden; }
+  h1, h2, h3 { @apply font-serif font-normal leading-tight text-balance; letter-spacing: 0.01em; }
+  /* Belleza has no italic: accent words are set apart by colour (and sometimes a hand-drawn stroke) */
+  h1 em, h2 em, h3 em { font-style: normal; }
+  ::selection { @apply bg-petros-blue text-white; }
+  :focus-visible { outline: 3px solid #7E8DA4; outline-offset: 3px; border-radius: 6px; }
+  a { text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .wrap-narrow { @apply mx-auto w-full max-w-3xl px-5 md:px-8; }
+  .section { @apply py-20 md:py-28; }
+  .eyebrow { @apply mb-4 block font-condensed text-[0.95rem] font-semibold uppercase tracking-[0.16em] text-petros-moss; }
+  .eyebrow-light { @apply mb-4 block font-condensed text-[0.95rem] font-semibold uppercase tracking-[0.16em] text-petros-mist; }
+  .h-section { @apply text-4xl text-petros-slate md:text-5xl; }
+  .h-section em { @apply text-petros-blue; }
+  .on-dark .h-section, .on-dark h2, .on-dark h3 { @apply text-white; }
+  .on-dark .h-section em, .h-hero em { @apply text-petros-mist; }
+  .lead { @apply text-lg leading-relaxed text-gray-600 md:text-xl; }
+
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline-offset-4; }
+  .btn svg { @apply h-4 w-4 shrink-0; }
+  .btn-primary { @apply btn bg-petros-navy text-white shadow-soft hover:bg-petros-deep hover:shadow-lift; }
+  .btn-light { @apply btn bg-white text-petros-deep shadow-soft hover:bg-petros-sand; }
+  .btn-outline { @apply btn border border-petros-navy/40 text-petros-navy hover:border-petros-navy hover:bg-petros-navy hover:text-white; }
+  .btn-ghost { @apply btn border border-white/40 text-white hover:bg-white hover:text-petros-deep; }
+  .btn-whatsapp { @apply btn bg-[#1F7A4D] text-white hover:bg-[#17603C]; }
+
+  .card { @apply rounded-[2rem] border border-black/5 bg-white p-7 shadow-soft md:p-8; }
+  .icon-tile { @apply mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-petros-olive/10 text-petros-moss; }
+  .icon-tile svg { @apply h-6 w-6; }
+  .link-arrow { @apply inline-flex min-h-[44px] items-center gap-2 font-semibold text-petros-navy underline-offset-4 hover:underline; }
+  .link-arrow svg { @apply h-4 w-4 transition-transform; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+
+  /* Page hero: photo + overlay + glass block, shared by every page */
+  .hero { @apply relative isolate flex min-h-[70vh] items-center overflow-hidden bg-petros-deep pb-20 pt-36 md:min-h-[78vh] md:pt-40; }
+  .hero-sm { @apply min-h-[52vh] md:min-h-[600px]; }
+  .hero-media { @apply absolute inset-0 -z-10; }
+  .hero-media img { @apply h-full w-full object-cover; }
+  .hero-media::after { content: ''; @apply absolute inset-0; background: linear-gradient(180deg, rgba(42,50,61,.55) 0%, rgba(42,50,61,.42) 55%, rgba(42,50,61,.72) 100%); }
+  /* Book Now: the photo stays clear, with a soft dark glow only behind the heading */
+  .hero-photo .hero-media { z-index: -10; }
+  .hero-photo .hero-media img { opacity: 1; }
+  .hero-photo .hero-media::after { background: radial-gradient(ellipse 60% 55% at 50% 55%, rgba(42,50,61,.62) 0%, rgba(42,50,61,.38) 55%, rgba(42,50,61,0) 100%), linear-gradient(180deg, rgba(42,50,61,.35) 0%, rgba(42,50,61,0) 30%); }
+  .hero-photo .h-hero, .hero-photo .hero-sub, .hero-photo .eyebrow-light { text-shadow: 0 2px 18px rgba(20,24,30,.45); }
+  /* The old fade into the page left a muddy grey band; the photo now ends on a clean edge */
+  .hero-fade { display: none; }
+  .glass { background: rgba(255,255,255,.10); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+  .h-hero { @apply text-[2.7rem] leading-[1.08] text-white sm:text-6xl md:text-[5rem]; }
+  .h-hero em { @apply text-petros-mist; }
+  .hero-sub { @apply mx-auto mt-6 max-w-xl text-lg text-white/90 md:text-xl; }
+
+  /* Navigation */
+  .site-header { @apply fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-5; }
+  /* One look on every section: the same dark frosted bar over photos and light sections alike */
+  .nav-shell { @apply mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-3 md:px-6; transition: padding .3s ease, box-shadow .3s ease, background-color .3s ease; background: rgba(42,50,61,.58); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.12); }
+  .is-scrolled .nav-shell { @apply py-2; background: rgba(42,50,61,.66); box-shadow: 0 10px 30px rgba(0,0,0,.16); }
+  .nav-link { @apply relative whitespace-nowrap rounded-lg px-1 py-2 text-[0.82rem] font-medium tracking-wide text-white/85 transition-colors hover:text-white; }
+  .nav-link[aria-current='page'] { @apply text-petros-mist; }
+  .nav-link[aria-current='page']::after { content: ''; @apply absolute inset-x-1 -bottom-0.5 h-px bg-petros-mist; }
+  .mobile-panel { @apply fixed inset-0 z-40 flex flex-col overflow-y-auto bg-petros-night/95 px-6 pb-10 pt-28 backdrop-blur-xl transition duration-300; }
+  .mobile-panel[hidden] { display: none; }
+  .mobile-link { @apply block border-b border-white/10 py-3.5 font-serif text-2xl text-white; }
+  .mobile-link[aria-current='page'] { @apply text-petros-mist; }
+
+  /* Footer */
+  .footer-h { @apply mb-4 font-condensed text-[0.95rem] font-semibold uppercase tracking-[0.16em] text-petros-mist; }
+  .footer-link { @apply text-white/80 transition-colors hover:text-white hover:underline; }
+  .social-btn { @apply flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/85 transition hover:border-white hover:bg-white hover:text-petros-deep; }
+  .social-btn svg { @apply h-5 w-5; }
+
+  /* Tables (fees) */
+  .fee-table { @apply w-full border-collapse text-left; }
+  .fee-table caption { @apply sr-only; }
+  .fee-table th, .fee-table td { @apply border-b border-black/5 px-4 py-3.5 md:px-6; }
+  .fee-table thead th { @apply bg-petros-sand/80 font-condensed text-sm font-semibold uppercase tracking-wider text-petros-slate/80; }
+  .fee-table tbody th { @apply font-medium text-petros-slate; }
+  .fee-table td { @apply whitespace-nowrap tabular-nums; }
+  .fee-table tbody tr:last-child > * { @apply border-b-0; }
+
+  /* FAQ accordions use native <details>, so answers work without JavaScript */
+  .faq-item { @apply rounded-2xl border border-black/5 bg-white shadow-soft transition; }
+  .faq-item summary { @apply flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-serif text-lg text-petros-slate md:text-xl; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary svg { @apply h-5 w-5 shrink-0 text-petros-navy transition-transform duration-300; }
+  .faq-item[open] summary svg { transform: rotate(180deg); }
+  .faq-item .faq-body { @apply px-6 pb-6 text-gray-600; }
+
+  /* Forms */
+  .field-label { @apply mb-2 block text-sm font-semibold text-petros-slate; }
+  .field { @apply block min-h-[48px] w-full rounded-xl border border-petros-slate/20 bg-white px-4 py-3 text-base text-petros-slate placeholder:text-gray-400 focus:border-petros-navy focus:outline-none focus:ring-2 focus:ring-petros-blue/40; }
+  .field-hint { @apply mt-1.5 text-sm text-gray-500; }
+  .choice { @apply flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-petros-slate/20 bg-white px-4 py-3 has-[:checked]:border-petros-navy has-[:checked]:bg-petros-blue/10; }
+  .choice input { @apply h-5 w-5 accent-petros-navy; }
+  /* Spam trap: kept off-screen and out of the tab order */
+  .hp-field { position: absolute !important; left: -10000px !important; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .form-status { @apply mt-4 rounded-xl px-4 py-3 text-sm; }
+  .form-status[data-state='ok'] { @apply bg-petros-olive/15 text-petros-deep; }
+  .form-status[data-state='error'] { @apply bg-red-50 text-red-800; }
+
+  /* Long-form text (privacy, terms) */
+  .prose-petros { @apply text-gray-700; }
+  .prose-petros h2 { @apply mb-4 mt-12 text-3xl text-petros-slate; }
+  .prose-petros h3 { @apply mb-2 mt-8 font-sans text-lg font-semibold text-petros-slate; }
+  .prose-petros p, .prose-petros ul { @apply mb-4; }
+  .prose-petros ul { @apply list-disc space-y-2 pl-6; }
+  .prose-petros a { @apply text-petros-navy underline; }
+
+  .check-list li { @apply flex gap-3; }
+  .check-list li > svg { @apply mt-1 h-5 w-5 shrink-0 text-petros-moss; }
+  .on-dark .check-list li > svg { @apply text-petros-mist; }
+
+  /* WhatsApp floating button */
+  .wa-float { @apply fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1F7A4D] text-white shadow-lift transition hover:scale-105 hover:bg-[#17603C] md:bottom-7 md:right-7; }
+  .wa-float svg { @apply h-7 w-7; }
+
+  /* 3D spine */
+  .spine-stage { @apply relative overflow-hidden rounded-[2rem] border border-petros-blue/20 shadow-lift; background: linear-gradient(145deg, #36404D 0%, #232A33 50%, #2E3641 100%); }
+  #spine-model { @apply relative h-[460px] w-full md:h-[600px]; touch-action: pan-y; }
+  #spine-model canvas { display: block; }
+  .spine-hint { @apply pointer-events-none absolute left-1/2 top-5 z-10 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-petros-mist/95 px-4 py-2 text-xs font-semibold text-petros-night shadow-soft transition-opacity duration-700; }
+  .spine-hint svg { @apply h-4 w-4; }
+  .spine-hint.is-hidden { opacity: 0; }
+  .spine-tooltip { @apply pointer-events-none absolute bottom-5 left-1/2 z-20 w-[min(90%,380px)] rounded-2xl border border-white/15 p-5 text-center text-white opacity-0 shadow-lift transition duration-300; transform: translate(-50%, 12px); background: rgba(54, 64, 77, .96); }
+  .spine-tooltip.visible { opacity: 1; transform: translate(-50%, 0); }
+  .tooltip-title { @apply font-serif text-xl; }
+  .tooltip-vertebrae { @apply mb-3 mt-1 border-b border-petros-mist/30 pb-2 text-[0.7rem] font-semibold uppercase tracking-[0.15em] text-petros-mist; }
+  .tooltip-desc { @apply text-sm text-white/90; }
+  .tooltip-conditions { @apply mt-3 text-xs text-white/70; }
+  .tooltip-conditions strong { @apply mb-1 block text-[0.65rem] uppercase tracking-widest text-petros-mist; }
+  .spine-regions button { @apply min-h-[44px] rounded-full text-center leading-tight border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white/85 transition hover:border-petros-mist hover:text-white; }
+  .spine-regions button[aria-pressed='true'] { @apply border-petros-mist bg-petros-mist text-petros-night; }
+
+  /* Scroll reveal: only hidden when JS is running */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+
+  .todo-note { @apply rounded-xl border border-dashed border-amber-500/60 bg-amber-50 px-4 py-3 text-sm text-amber-900; }
+}
+
+@layer components {
+}
+
+@layer components {
+  .spine-fallback { display: none; }
+  .spine-unsupported .spine-fallback, html:not(.js) .spine-fallback { display: block; }
+  .spine-unsupported #spine-model, .spine-unsupported [data-spine-hint], .spine-unsupported .spine-regions,
+  html:not(.js) #spine-model, html:not(.js) [data-spine-hint], html:not(.js) .spine-regions { display: none; }
+}
+
+/* ---------- Hydrotherapy page: warm Scandinavian ---------- */
+@layer components {
+  .page-hydro { @apply bg-petros-linen; }
+  .page-hydro .eyebrow { @apply text-petros-oak; }
+  .page-hydro .h-section em { @apply text-petros-tide; }
+  .btn-tide { @apply btn bg-petros-tide text-white shadow-soft hover:bg-petros-abyss hover:shadow-lift; }
+  .btn-tide-outline { @apply btn border border-petros-tide/40 text-petros-tide hover:border-petros-tide hover:bg-petros-tide hover:text-white; }
+  .hydro-card { @apply rounded-[1.75rem] border border-petros-oak/15 bg-white/80 p-7 md:p-8; box-shadow: 0 10px 36px -16px rgba(138, 106, 67, 0.25); }
+  .hydro-icon { @apply mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-petros-oat text-petros-tide; }
+  .hydro-icon svg { @apply h-6 w-6; }
+  .hydro-rule { @apply h-px w-16 bg-petros-oak/40; }
+
+  /* Hero water: CSS gradient first, WebGL canvas fades in on top */
+  .water-hero { background: radial-gradient(120% 90% at 85% 0%, #E9D9BF 0%, transparent 55%), linear-gradient(180deg, #8A9AB0 0%, #5E6E84 55%, #3F4E5F 100%); }
+  #water-canvas { @apply absolute inset-0 -z-[5] h-full w-full opacity-0 transition-opacity duration-1000; }
+  #water-canvas.is-live { opacity: 1; }
+  .water-hero .hero-fade { @apply to-petros-linen; }
+  .water-hint { @apply pointer-events-none mt-8 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-white/75; }
+  .water-hint svg { @apply h-4 w-4; }
+
+  /* Buoyancy explorer */
+  .buoy-figure .water { transition: transform 0.9s cubic-bezier(.22,.61,.36,1); }
+  .buoy-figure .wave { animation: buoy-wave 6s ease-in-out infinite alternate; }
+  @keyframes buoy-wave { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+  .buoy-range { @apply w-full cursor-pointer appearance-none bg-transparent; height: 44px; }
+  .buoy-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #EFE8DD, #7E8DA4); }
+  .buoy-range::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #EFE8DD, #7E8DA4); }
+  .buoy-range::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -11px; height: 28px; width: 28px; border-radius: 999px; background: #4E5D73; border: 4px solid #FAF7F2; box-shadow: 0 4px 14px rgba(63,78,95,.35); }
+  .buoy-range::-moz-range-thumb { height: 22px; width: 22px; border-radius: 999px; background: #4E5D73; border: 4px solid #FAF7F2; box-shadow: 0 4px 14px rgba(63,78,95,.35); }
+  .buoy-stop { @apply min-h-[44px] rounded-full px-3 py-2 text-sm font-medium text-petros-slate/70 transition hover:text-petros-tide; }
+  .buoy-stop[aria-pressed='true'] { @apply bg-petros-oat text-petros-tide; }
+  .buoy-bar { @apply h-2 overflow-hidden rounded-full bg-petros-oat; }
+  .buoy-bar > span { @apply block h-full rounded-full bg-petros-tide transition-all duration-700; }
+
+  /* Session timeline */
+  .tide-steps { @apply relative grid gap-10 md:grid-cols-4 md:gap-6; }
+  .tide-steps::before { content: ''; @apply absolute left-6 top-6 hidden h-px bg-petros-oak/25 md:block; right: 12%; }
+  .tide-num { @apply relative mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-petros-oak/30 bg-petros-linen font-serif text-xl text-petros-tide; }
+
+  .fit-list li { @apply flex gap-3; }
+  .fit-list li > svg { @apply mt-1 h-5 w-5 shrink-0; }
+
+  .page-hydro .faq-item { @apply border-petros-oak/15 bg-white/80 shadow-none; }
+  .page-hydro .faq-item summary svg { @apply text-petros-tide; }
+
+  @media (prefers-reduced-motion: reduce) { .buoy-figure .wave { animation: none; } }
+}
+
+
+/* ---------- Brand details ---------- */
+@layer components {
+  /* Hand-drawn pen strokes on key words: <em class="draw">word</em> or class="draw-circle".
+     They draw themselves in when scrolled into view (assets/js/site.js). */
+  .draw, .draw-circle { --draw: #708238; position: relative; display: inline-block; }
+  .draw-circle { margin: 0 0.12em; }
+  .h-hero .draw, .h-hero .draw-circle, .on-dark .draw, .on-dark .draw-circle { --draw: #C9D3A6; }
+  .draw::after, .draw-circle::after {
+    content: ''; position: absolute; pointer-events: none; background-color: var(--draw);
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.65, 0, .35, 1) .25s;
+  }
+  .draw::after { left: -3%; right: -3%; bottom: -0.16em; height: 0.3em;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 20%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M3 13 C 38 6, 88 3, 128 7 S 182 13, 197 6%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 20%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M3 13 C 38 6, 88 3, 128 7 S 182 13, 197 6%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); }
+  .draw-circle::after { left: -9%; right: -9%; top: -14%; bottom: -20%;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 80%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M170 12 C 122 1, 44 4, 15 25 C -5 42, 34 75, 102 75 C 164 75, 201 55, 188 30 C 178 13, 142 6, 104 8%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 80%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M170 12 C 122 1, 44 4, 15 25 C -5 42, 34 75, 102 75 C 164 75, 201 55, 188 30 C 178 13, 142 6, 104 8%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); }
+  .draw.is-drawn::after, .draw-circle.is-drawn::after, html:not(.js) .draw::after, html:not(.js) .draw-circle::after { clip-path: inset(0 0 0 0); }
+
+  /* Phones: a Call button above the WhatsApp button */
+  .call-float { @apply fixed bottom-[5.25rem] right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-petros-navy text-white shadow-lift transition hover:bg-petros-deep md:hidden; }
+  .call-float svg { @apply h-5 w-5; }
+
+  /* Photo lightbox (About page) */
+  .lightbox-trigger { @apply relative block w-full cursor-zoom-in overflow-hidden rounded-[2rem] focus-visible:outline-offset-4; }
+  .lightbox-trigger img { @apply transition duration-700; }
+  .lightbox-trigger:hover img { transform: scale(1.03); }
+  .lightbox-trigger .zoom { @apply absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-petros-slate opacity-0 shadow-soft transition; }
+  .lightbox-trigger:hover .zoom, .lightbox-trigger:focus-visible .zoom { opacity: 1; }
+  .lightbox-trigger .zoom svg { @apply h-5 w-5; }
+  dialog.lightbox { @apply m-auto max-h-[92vh] max-w-[94vw] overflow-visible bg-transparent p-0; }
+  dialog.lightbox::backdrop { background: rgba(26, 31, 38, .88); backdrop-filter: blur(4px); }
+  dialog.lightbox img { @apply block max-h-[84vh] w-auto max-w-[94vw] rounded-2xl shadow-lift; }
+  dialog.lightbox p { @apply mt-3 text-center text-white/85; }
+  dialog.lightbox button { @apply absolute -top-3 right-0 flex h-11 w-11 -translate-y-full items-center justify-center rounded-full bg-white text-petros-slate shadow-soft; }
+  dialog.lightbox button svg { @apply h-5 w-5; }
+}
+
+
+/* ---------- Home overhaul: glass details ---------- */
+@layer components {
+  /* Light glass for cards floating over a photo */
+  .glass-light { background: rgba(255, 255, 255, .62); backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, .75); box-shadow: 0 10px 40px -14px rgba(54, 64, 77, .28); }
+  /* Spotlight: a soft glow follows the pointer across the card (assets/js/site.js) */
+  .spotlight { position: relative; overflow: hidden; isolation: isolate; }
+  .spotlight::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(126, 141, 164, .16), transparent 45%); }
+  .spotlight:hover::before { opacity: 1; }
+}
+
+
+/* ---------- Home polish ---------- */
+@layer components {
+  /* Cookie choice: a slim bar in the bottom-left corner, so it doesn't cover the page */
+  .cookie-bar { @apply fixed bottom-3 left-3 right-3 z-50 flex items-center gap-3 rounded-xl border border-black/5 bg-white/95 px-3 py-2 text-xs leading-snug text-petros-slate shadow-lift backdrop-blur
+    sm:right-auto sm:max-w-[30rem] md:bottom-5 md:left-5; }
+  .cookie-bar p { @apply min-w-0 flex-1; }
+  .cookie-actions { @apply flex shrink-0 gap-2; }
+  .cookie-actions button { @apply !min-h-[40px] !px-3 !py-1.5 text-xs; }
+  .wa-float { bottom: calc(var(--cookie-h, 0px) + 1.25rem); }
+  .call-float { bottom: calc(var(--cookie-h, 0px) + 5.25rem); }
+  @media (min-width: 768px) { .wa-float { bottom: 1.75rem; } }
+  /* Phones and tablets: the floating buttons wait until the visitor scrolls past the first screen,
+     so they never cover the hero text */
+  @media (max-width: 1023px) {
+    .js .wa-float, .js .call-float { @apply invisible translate-y-3 opacity-0; transition: opacity .3s, transform .3s, visibility .3s; }
+    .js body.floats-on .wa-float, .js body.floats-on .call-float { @apply visible translate-y-0 opacity-100; }
+  }
+
+  /* Quiet trust line under the hero buttons */
+  .hero-trust { @apply mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-white/80; }
+  .hero-trust span { @apply inline-flex items-center gap-2; }
+  .hero-trust svg { @apply h-4 w-4 text-petros-mist; }
+}
+
+/* Home hero over the warm desert photo: a lighter overlay keeps the warmth, a tinted glass card keeps text readable */
+@layer components {
+  .hero-warm .hero-media::after { background: linear-gradient(180deg, rgba(42,50,61,.30) 0%, rgba(42,50,61,.12) 45%, rgba(54,40,26,.30) 100%); }
+  .glass-tint { background: rgba(42, 50, 61, .30); }
+}
+
+/* ---------- Method: spine showcase and tilt cards ---------- */
+@layer components {
+  .spine-showcase { @apply relative isolate overflow-hidden py-20 text-white md:py-28;
+    background: radial-gradient(70% 60% at 72% 45%, #46536A 0%, #323B48 45%, #232A33 100%); }
+  .spine-showcase::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .07;
+    background-image: radial-gradient(circle at 1px 1px, #C9D3DE 1px, transparent 0); background-size: 26px 26px; }
+  .spine-stage-lux { @apply relative; }
+  /* soft halo and floor glow behind the model */
+  .spine-stage-lux::before { content: ''; position: absolute; left: 50%; top: 48%; width: min(80%, 520px); aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(157, 178, 208, .35) 0%, rgba(157, 178, 208, .08) 45%, transparent 70%); filter: blur(10px); pointer-events: none; }
+  .spine-stage-lux::after { content: ''; position: absolute; left: 50%; bottom: 3%; width: 46%; height: 26px; transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(0, 0, 0, .45), transparent 70%); pointer-events: none; }
+  .spine-stage-lux #spine-model { @apply h-[440px] md:h-[620px]; }
+  /* Soft top and bottom edges, so nothing can ever end on a hard line */
+  .spine-stage-lux #spine-model canvas { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 97%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
+  .spine-panel { @apply min-h-[230px] rounded-[1.75rem] p-6 md:p-7;
+    background: rgba(255, 255, 255, .07); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .14); }
+  .spine-panel [data-panel-detail]:not([hidden]) { animation: panel-in .45s ease both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .spine-showcase .spine-regions button { @apply rounded-2xl border-white/15 bg-white/5 py-2.5 text-left normal-case tracking-normal; }
+
+  /* Cards that tilt gently towards the pointer (assets/js/site.js) */
+  .tilt-card { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s; will-change: transform; }
+  .tilt-card:hover { box-shadow: 0 28px 60px -24px rgba(54, 64, 77, .45); }
+}
+@layer components {
+  .spine-showcase .spine-regions button[aria-pressed='true'] { @apply border-petros-mist bg-petros-mist text-petros-night; }
+  .spine-showcase .spine-regions button:hover { @apply border-white/40 bg-white/10; }
+  .spine-showcase .spine-regions button[aria-pressed='true']:hover { @apply bg-petros-mist; }
+
+  /* Whole-body figure ("Where does it hurt?") */
+  .body-stage { @apply relative overflow-hidden rounded-[2rem] border border-black/5 shadow-soft;
+    background: radial-gradient(60% 55% at 50% 42%, #FFFFFF 0%, #F4F2EC 55%, #EAE6DC 100%); }
+  #body-model { @apply relative h-[460px] w-full md:h-[580px]; touch-action: pan-y; }
+  #body-model canvas { display: block; }
+  .body-hint { @apply bottom-4 top-auto bg-petros-navy text-white; } /* at the bottom, so it never covers the head */
+  .body-fallback { @apply hidden p-10 text-center text-gray-600; }
+  .body-unsupported #body-model, .body-unsupported .body-hint, html:not(.js) #body-model, html:not(.js) .body-hint { display: none; }
+  .body-unsupported .body-fallback, html:not(.js) .body-fallback { display: block; }
+  .body-panel { @apply min-h-[220px] rounded-[1.75rem] border border-black/5 bg-white/80 p-6 shadow-soft backdrop-blur md:p-7; }
+  .body-panel [data-body-detail]:not([hidden]) { animation: panel-in .45s ease both; }
+  .body-areas button { @apply min-h-[44px] rounded-2xl border border-black/10 bg-white px-4 py-2.5 text-left text-sm font-semibold text-petros-slate transition hover:border-petros-blue; }
+  .body-areas button[aria-pressed='true'] { @apply border-petros-navy bg-petros-navy text-white; }
+}
+
+@layer components {
+  .step-chip { @apply mb-3 inline-flex items-center gap-1.5 rounded-full bg-petros-sand px-3 py-1 text-xs font-medium text-petros-slate; }
+  .step-chip svg { @apply h-3.5 w-3.5 text-petros-navy; }
+}
+
+/* ---------- Services ---------- */
+@layer components {
+  /* Group tabs stay just under the header while scrolling */
+  .group-tabs { @apply sticky top-[5.25rem] z-30 -mt-6 mb-2 md:top-[6.25rem]; }
+  .group-tabs-inner { @apply mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full p-1.5 shadow-soft;
+    background: rgba(255, 255, 255, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .8); scrollbar-width: none; }
+  .group-tabs-inner a { @apply inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold text-petros-slate/80 transition hover:text-petros-navy; }
+  .group-tabs-inner a svg { @apply mr-2 h-4 w-4; }
+  .group-tabs-inner a[aria-current='true'] { @apply bg-petros-navy text-white shadow-soft; }
+  /* "Helps with" chips */
+  .helps { @apply flex flex-wrap gap-2; }
+  .helps li { @apply rounded-full border border-petros-blue/25 bg-petros-cream px-3 py-1 text-sm text-petros-slate; }
+}
+
+/* ---------- Fees ---------- */
+@layer components {
+  .seg { @apply inline-flex shrink-0 rounded-full border border-black/5 bg-white p-1.5 shadow-soft; }
+  .seg button { @apply min-h-[44px] rounded-full px-5 text-sm font-semibold text-petros-slate/75 transition; }
+  .seg button[aria-pressed='true'] { @apply bg-petros-navy text-white shadow-soft; }
+  .price-tile { @apply flex items-center justify-between gap-3 rounded-2xl bg-petros-cream px-4 py-3.5 transition hover:bg-petros-sand sm:px-5; }
+  .price-label { @apply text-gray-700 min-[380px]:whitespace-nowrap; }
+  .price { @apply whitespace-nowrap text-right text-lg font-semibold tabular-nums text-petros-slate sm:text-xl; }
+  .price-sm { @apply whitespace-nowrap font-semibold tabular-nums text-petros-slate; }
+  .price-tag { @apply text-xs font-normal text-gray-500; }
+  /* With JavaScript, show one rate at a time; without it, both rates are listed */
+  .js [data-fees] .price, .js [data-fees] .price-sm { display: none; }
+  .js [data-fees][data-rate-shown='adult'] [data-rate='adult'],
+  .js [data-fees][data-rate-shown='concession'] [data-rate='concession'] { display: inline; animation: panel-in .35s ease both; }
+  .js [data-fees] .price-tag { @apply sr-only; }
+  html:not(.js) [data-rate-toggle] { display: none; }
+  html:not(.js) [data-fees] .price { @apply block text-base; }
+  html:not(.js) [data-fees] .price-sm + .price-sm::before { content: ' / '; }
+  .copy-btn { @apply inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/25 px-3 text-xs font-semibold text-white/85 transition hover:bg-white hover:text-petros-deep; }
+  .copy-btn svg { @apply h-3.5 w-3.5; }
+}
+
+/* ---------- Medical aid ---------- */
+@layer components {
+  .aid-chips { @apply grid grid-cols-2 content-start gap-2 sm:grid-cols-3 lg:grid-cols-2; }
+  .aid-chips button { @apply min-h-[56px] rounded-2xl border border-black/5 bg-white px-4 py-3 text-left font-semibold text-petros-slate shadow-soft transition hover:-translate-y-0.5 hover:border-petros-blue/40; }
+  .aid-chips button[aria-pressed='true'] { @apply border-petros-navy bg-petros-navy text-white; }
+  .aid-panels { @apply relative rounded-[2rem] p-7 md:min-h-[260px] md:p-8;
+    background: rgba(255,255,255,.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 10px 40px -14px rgba(54,64,77,.28); }
+  .aid-badge { @apply flex h-11 w-11 items-center justify-center rounded-full; }
+  .aid-badge svg { @apply h-5 w-5; }
+  .aid-hint { @apply flex h-full items-center justify-center text-center text-gray-500 md:min-h-[200px]; }
+  /* With JavaScript: one panel at a time. Without: all panels listed. */
+  .js .aid-panel { display: none; }
+  .js [data-aid][data-kind='direct'] .aid-panel[data-panel='direct'],
+  .js [data-aid][data-kind='claimback'] .aid-panel[data-panel='claimback'],
+  .js [data-aid][data-kind='private'] .aid-panel[data-panel='private'] { display: block; animation: panel-in .4s ease both; }
+  .js [data-aid][data-kind] .aid-hint { display: none; }
+  html:not(.js) .aid-chips, html:not(.js) .aid-hint { display: none; }
+  html:not(.js) .aid-panel + .aid-panel { @apply mt-8 border-t border-black/5 pt-8; }
+  .benefit-bar { @apply flex h-5 w-full overflow-hidden rounded-full; }
+  .benefit-bar span { @apply block h-full; }
+  .aid-timeline { @apply relative grid gap-8 md:grid-cols-4 md:gap-6; }
+  .aid-timeline::before { content: ''; @apply absolute left-6 top-6 hidden h-px bg-petros-blue/30 md:block; right: 12%; }
+  .aid-step { @apply relative mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-petros-blue/30 bg-petros-cream text-petros-navy; }
+  .aid-step svg { @apply h-5 w-5; }
+  .step-dot { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-petros-navy font-serif text-white; }
+}
+
+/* ---------- FAQ ---------- */
+@layer components {
+  .faq-tools { @apply relative z-10; }
+  .faq-tools nav a { @apply inline-flex min-h-[40px] items-center rounded-full border border-black/5 bg-white px-4 text-sm font-semibold text-petros-slate/80 transition hover:border-petros-navy hover:text-petros-navy; }
+  .faq-item[open] { @apply border-petros-blue/40 shadow-lift; }
+  .faq-item .faq-body { animation: panel-in .35s ease both; }
+  .faq-item mark { @apply rounded bg-petros-mist/60 px-0.5 text-inherit; }
+  html:not(.js) [data-faq-tools] { display: none; }
+}
+
+/* ---------- Contact ---------- */
+@layer components {
+  .contact-tile { @apply glass-light flex items-center justify-between gap-3 rounded-[1.5rem] p-4 transition hover:-translate-y-0.5 md:p-5; }
+  .contact-tile-main { @apply flex min-w-0 flex-1 items-center gap-4; }
+  .contact-copy { @apply inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-petros-navy/25 px-3 text-xs font-semibold text-petros-navy transition hover:bg-petros-navy hover:text-white; }
+  .contact-copy svg { @apply h-3.5 w-3.5; }
+  .topic-chip { @apply cursor-pointer; }
+  .topic-chip input { @apply sr-only; }
+  .topic-chip span { @apply inline-flex min-h-[44px] items-center rounded-full border border-petros-slate/20 bg-white px-4 text-sm font-medium text-petros-slate transition; }
+  .topic-chip input:checked + span { @apply border-petros-navy bg-petros-navy text-white; }
+  .topic-chip input:focus-visible + span { outline: 3px solid #7E8DA4; outline-offset: 2px; }
+  .hours-row { @apply flex justify-between gap-4 rounded-xl px-3 py-2 text-gray-700; }
+  .hours-row dt { @apply font-medium; }
+  .hours-row dd { @apply text-right tabular-nums; }
+  .hours-row.is-today { @apply bg-petros-sand font-semibold text-petros-slate; }
+  .open-badge { @apply inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold; }
+  .open-badge .dot { @apply h-2.5 w-2.5 rounded-full; }
+  .open-badge[data-state='open'] { @apply bg-[#1F7A4D]/10 text-[#17603C]; }
+  .open-badge[data-state='open'] .dot { @apply bg-[#1F7A4D]; animation: pulse-dot 2s ease-in-out infinite; }
+  .open-badge[data-state='closed'] { @apply bg-petros-sand text-petros-slate; }
+  .open-badge[data-state='closed'] .dot { @apply bg-petros-blue; }
+  @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+}
+
+/* ---------- Book now ---------- */
+@layer components {
+  .book-progress { @apply grid grid-cols-3 gap-2 text-xs font-semibold text-gray-500 sm:text-sm; }
+  .book-progress li { @apply flex flex-col items-start gap-2 border-t-4 border-petros-sand pt-3 transition-colors sm:flex-row sm:items-center; }
+  .book-progress li span { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-petros-sand text-petros-slate; }
+  .book-progress li.is-active, .book-progress li.is-done { @apply border-petros-navy text-petros-slate; }
+  .book-progress li.is-active span, .book-progress li.is-done span { @apply bg-petros-navy text-white; }
+  .book-legend { @apply mb-2 font-condensed text-sm font-semibold uppercase tracking-[0.16em] text-petros-moss; }
+  .book-nav { @apply flex items-center justify-between gap-3 pt-2; }
+  /* Steps: with JavaScript one step at a time; without, the whole form is shown */
+  .js [data-book] .book-step:not(.is-current) { display: none; }
+  .js [data-book] .book-step.is-current { animation: panel-in .4s ease both; }
+  html:not(.js) .book-nav button[type='button'], html:not(.js) .book-progress { display: none; }
+  html:not(.js) .book-step + .book-step { @apply mt-10 border-t border-black/5 pt-8; }
+  .time-chip, .area-chip { @apply cursor-pointer; }
+  .time-chip input, .area-chip input { @apply sr-only; }
+  .time-chip span { @apply inline-flex min-h-[48px] min-w-[5rem] items-center justify-center rounded-xl border border-petros-slate/20 bg-white px-3 font-semibold tabular-nums text-petros-slate transition hover:border-petros-navy; }
+  .area-chip span { @apply inline-flex min-h-[40px] items-center rounded-full border border-petros-slate/20 bg-white px-3 text-sm text-petros-slate transition hover:border-petros-navy; }
+  .time-chip input:checked + span, .area-chip input:checked + span { @apply border-petros-navy bg-petros-navy text-white; }
+  .time-chip input:focus-visible + span, .area-chip input:focus-visible + span { outline: 3px solid #7E8DA4; outline-offset: 2px; }
+  .body-map .body-shape * { fill: #EFEDE6; stroke: #EFEDE6; stroke-linecap: round; stroke-linejoin: round; }
+  .body-map .body-shape path[d^='M70 80'] { stroke-width: 2; }
+  .body-spot { fill: rgba(126,141,164,.28); stroke: #7E8DA4; stroke-width: 1.5; cursor: pointer; transition: fill .25s, r .25s; }
+  .body-spot:hover { fill: rgba(126,141,164,.5); }
+  .body-spot.is-on { fill: #4E5D73; stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(78,93,115,.6)); }
+}
+
+/* ---------- Privacy and terms ---------- */
+@layer components {
+  .legal-toc { @apply my-10 rounded-[1.5rem] border border-black/5 bg-white p-6 shadow-soft; }
+  .legal-toc ul { @apply mt-3 flex flex-wrap gap-2; }
+  .legal-toc a { @apply inline-flex min-h-[40px] items-center rounded-full bg-petros-cream px-4 text-sm font-semibold text-petros-navy no-underline transition hover:bg-petros-navy hover:text-white; }
+  .legal-summary { @apply mb-10 rounded-[1.5rem] bg-petros-sand/70 p-6 md:p-8; }
+  .prose-petros h2[id] { scroll-margin-top: 7rem; }
+}
+@layer components {
+  .prose-petros .legal-toc ul, .prose-petros .legal-summary ul { @apply mb-0 list-none pl-0; }
+  .prose-petros .legal-toc ul { @apply space-y-0; }
+  .prose-petros .legal-summary ul { @apply space-y-2; }
+}
+
+@layer components {
+  /* Very narrow phones: the copy button shows only its icon */
+  @media (max-width: 379px) { .contact-copy [data-copy-label] { @apply sr-only; } .contact-tile { @apply gap-2 p-3.5; } }
+}
+
+/* Brief additions (13 Dec 2026): simple bulleted list inside FAQ answers */
+@layer components {
+  .plain-list { list-style: disc; padding-left: 1.25rem; }
+}
+
+/* ---------- Pre-launch polish (Dec 2026) ---------- */
+@layer components {
+  /* The three step cards on the Method page: same shape and the same soft, warm colour treatment */
+  .step-photo { @apply aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105; filter: saturate(.82) sepia(.08) contrast(.97) brightness(1.02); }
+}
+@media print {
+  .nav-shell, .cookie-bar, .wa-float, .call-float { display: none !important; }
+  .pdf-link { background: none !important; color: #000 !important; border: 1px solid #000 !important; box-shadow: none !important; }
+  .pdf-link::after { content: " – petrosbiokinetics.com/assets/forms/patient-form.pdf"; font-weight: 400; }
+}
